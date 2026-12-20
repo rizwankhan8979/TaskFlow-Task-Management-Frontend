@@ -17,7 +17,6 @@ export const authGuard: CanActivateFn = () => {
     return router.createUrlTree(['/login']);
   }
 
-  // Page refresh par profile restore ho kar Member /dashboard par aur Admin /admin par jayega
   return authService.ensureProfileLoaded().pipe(
     map((profile) => {
       if (!profile) {

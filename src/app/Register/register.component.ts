@@ -55,7 +55,6 @@ export class RegisterComponent {
         password: this.password
       })
       .pipe(
-        // Register ke baad automatic login karke JWT + Profile fetch karte hain taaki user ko dobara login na karna pade
         switchMap(() =>
           this.authService.login({
             username: cleanUsername,

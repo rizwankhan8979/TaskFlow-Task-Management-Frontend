@@ -42,10 +42,6 @@ export class TaskService {
   private readonly apiUrl = 'http://localhost:9090/tasks';
   private readonly http = inject(HttpClient);
 
-  /**
-   * Logged-in user apne assigned tasks lata hai (optional status filter ke sath):
-   * GET http://localhost:9090/tasks/my
-   */
   getMyTasks(status?: TaskStatus): Observable<TaskItem[]> {
     let params = new HttpParams();
     if (status) {
@@ -54,26 +50,16 @@ export class TaskService {
     return this.http.get<TaskItem[]>(`${this.apiUrl}/my`, { params });
   }
 
-  /**
-   * User ya Admin task ka status update karta hai:
-   * PATCH http://localhost:9090/tasks/{id}/status
-   */
   updateTaskStatus(taskId: number, status: TaskStatus): Observable<TaskItem> {
     return this.http.patch<TaskItem>(`${this.apiUrl}/${taskId}/status`, { status });
   }
 
-  /**
-   * Dashboard summary counts (User ke liye apne counts, Admin ke liye total counts):
-   * GET http://localhost:9090/tasks/summary
-   */
+
   getSummary(): Observable<TaskSummary> {
     return this.http.get<TaskSummary>(`${this.apiUrl}/summary`);
   }
 
-  /**
-   * Admin sabhi tasks dekhta hai (optional authUserId ya status filter):
-   * GET http://localhost:9090/tasks/all
-   */
+
   getAllTasks(userId?: number, status?: TaskStatus): Observable<TaskItem[]> {
     let params = new HttpParams();
     if (userId) {
@@ -85,10 +71,6 @@ export class TaskService {
     return this.http.get<TaskItem[]>(`${this.apiUrl}/all`, { params });
   }
 
-  /**
-   * Admin kisi AuthUser (authUserId) ko naya task assign karta hai:
-   * POST http://localhost:9090/tasks/assign/{userId}
-   */
   assignTask(authUserId: number, payload: TaskAssignPayload): Observable<TaskItem> {
     return this.http.post<TaskItem>(`${this.apiUrl}/assign/${authUserId}`, payload);
   }

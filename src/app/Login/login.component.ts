@@ -26,11 +26,6 @@ export class LoginComponent {
     this.showPassword = !this.showPassword;
   }
 
-  /**
-   * Form submit hone par yahan se backend API call hoti hai:
-   * Step 1: authService.login() -> POST http://localhost:9090/auth/login (JWT token save hota hai)
-   * Step 2: authService.getProfile() -> GET http://localhost:9090/auth/profile (role & profile status aata hai)
-   */
   onSubmit(): void {
     if (!this.username.trim() || !this.password.trim()) {
       this.errorMessage = 'Please enter both username and password.';
@@ -46,9 +41,6 @@ export class LoginComponent {
       .subscribe({
         next: (profile) => {
           this.isLoading = false;
-          // Role ke hisaab se login ke baad direct dashboard khulta hai:
-          // - ROLE_ADMIN -> Admin Control Panel (/admin)
-          // - ROLE_USER  -> User Workspace (/dashboard) jahan profile complete/edit & tasks milenge
           if (profile.roles.includes('ROLE_ADMIN')) {
             this.router.navigate(['/admin']);
           } else {

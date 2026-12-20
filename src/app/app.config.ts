@@ -18,8 +18,6 @@ export const appConfig: ApplicationConfig = {
     ),
     provideClientHydration(withEventReplay()),
 
-    // Yahan HttpClient enable kiya gaya hai taaki Angular backend APIs call kar sake,
-    // aur jwtInterceptor har secured API call me Bearer token bhej sake.
     provideHttpClient(withFetch(), withInterceptors([jwtInterceptor]))
   ]
 };

@@ -34,23 +34,14 @@ export interface UserProfile {
   providedIn: 'root'
 })
 export class AuthService {
-  // Spring Boot AuthController base URL (server.port=9090 in application.properties)
   private readonly apiUrl = 'http://localhost:9090/auth';
   private readonly tokenKey = AUTH_TOKEN_KEY;
 
   private readonly http = inject(HttpClient);
   private readonly platformId = inject(PLATFORM_ID);
 
-  // Reactive signal: poori app (jaise Navbar) turant update ho jati hai jab user login/logout kare
   readonly currentUser = signal<UserProfile | null>(null);
 
-  /**
-   * 1. LOGIN API CONNECTION:
-   *    URL: POST http://localhost:9090/auth/login
-   *    Body: { username, password }
-   *    Backend string return karta hai: "Login Successfully Your Generated Token is <jwt>"
-   *    Isliye responseType: 'text' use kiya hai aur response se JWT extract karke save kiya hai.
-   */
   login(credentials: LoginRequest): Observable<string> {
     return this.http
       .post(`${this.apiUrl}/login`, credentials, { responseType: 'text' })
@@ -64,22 +55,13 @@ export class AuthService {
       );
   }
 
-  /**
-   * 2. PROFILE API CONNECTION:
-   *    URL: GET http://localhost:9090/auth/profile
-   *    JwtInterceptor automatically "Authorization: Bearer <token>" header lagata hai.
-   *    Isse hume logged-in user ka role (ROLE_USER / ROLE_ADMIN) aur profileCompleted milta hai.
-   */
+
   getProfile(): Observable<UserProfile> {
     return this.http.get<UserProfile>(`${this.apiUrl}/profile`).pipe(
       tap((profile) => this.currentUser.set(profile))
     );
   }
 
-  /**
-   * Page refresh par stored JWT token se session restore karta hai.
-   * Sirf 401/403 (expired/invalid token) par hi token clear hota hai; network hiccup par nahi.
-   */
   ensureProfileLoaded(): Observable<UserProfile | null> {
     if (this.currentUser()) {
       return of(this.currentUser());
@@ -98,19 +80,10 @@ export class AuthService {
     );
   }
 
-  /**
-   * 3. SIGN UP (USER) API CONNECTION:
-   *    URL: POST http://localhost:9090/auth/register
-   *    Body: { username, password }
-   *    Backend text return karta hai: "User Registerd Successfully."
-   */
   registerUser(data: RegisterRequest): Observable<string> {
     return this.http.post(`${this.apiUrl}/register`, data, { responseType: 'text' });
   }
 
-  /**
-   * Shared error parser: Spring Boot GlobalExceptionHandler ke JSON/text error se message nikalta hai.
-   */
   extractErrorMessage(err: { status?: number; error?: unknown }, fallback: string): string {
     if (err.status === 0) {
       return 'Unable to reach server. Make sure Spring Boot backend is running on port 9090.';

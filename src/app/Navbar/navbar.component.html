@@ -22,7 +22,6 @@
       }
     </nav>
 
-    <!-- Auth Action Buttons (Login status ke hisaab se change hota hai) -->
     <div class="nav-actions">
       @if (authService.currentUser(); as user) {
         <a [routerLink]="isAdmin() ? '/admin' : '/dashboard'" class="user-pill">
