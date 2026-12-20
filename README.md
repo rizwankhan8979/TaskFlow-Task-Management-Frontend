@@ -1,59 +1,13 @@
-# TaskManagement
+TaskFlow — Task Management Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.27.
+A modern, role-based Task & Workforce Management web app built with Angular 19, powered by a Spring Boot + JWT REST API.
 
-## Development server
-
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Tech Stack
+Angular 19 (Standalone Components, Signals, SSR)
+TypeScript, HTML5, CSS3
+JWT Bearer Interceptor & Role Guards
+Key Features
+Home & Navigation: Clean landing page with smooth section scrolling (Home, Features, How It Works)
+Auth & Onboarding: Sign Up with auto-login straight into employee profile setup, plus refresh-safe JWT sessions
+Team Member Workspace (/dashboard): Assigned tasks board, live status updates (PENDING → IN_PROGRESS → DONE), weighted progress bar, and profile management
+Admin Control Panel (/admin): Assign tasks to employees, monitor & filter all tasks, and manage Team Directory (Search, Edit, Delete)
