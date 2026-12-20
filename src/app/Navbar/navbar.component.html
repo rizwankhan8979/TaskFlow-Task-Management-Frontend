@@ -1,0 +1,39 @@
+<header class="navbar">
+  <div class="nav-container">
+    <!-- Brand -->
+    <a routerLink="/" class="brand">
+      <span class="brand-logo">TF</span>
+      <span class="brand-name">TaskFlow</span>
+    </a>
+
+    <!-- Navigation Links -->
+    <nav class="nav-links">
+      @if (authService.currentUser()) {
+        @if (isAdmin()) {
+          <a routerLink="/admin" class="nav-link">Admin Panel</a>
+        } @else {
+          <a routerLink="/dashboard" class="nav-link">My Workspace</a>
+        }
+        <a routerLink="/" class="nav-link">Home</a>
+      } @else {
+        <a routerLink="/" class="nav-link" (click)="scrollToSection()">Home</a>
+        <a routerLink="/" fragment="features" class="nav-link" (click)="scrollToSection('features')">Features</a>
+        <a routerLink="/" fragment="workflow" class="nav-link" (click)="scrollToSection('workflow')">How It Works</a>
+      }
+    </nav>
+
+    <!-- Auth Action Buttons (Login status ke hisaab se change hota hai) -->
+    <div class="nav-actions">
+      @if (authService.currentUser(); as user) {
+        <a [routerLink]="isAdmin() ? '/admin' : '/dashboard'" class="user-pill">
+          <span class="user-name">{{ user.name || user.username }}</span>
+          <span class="role-badge">{{ isAdmin() ? 'Admin' : 'Member' }}</span>
+        </a>
+        <button type="button" class="btn-login" (click)="onLogout()">Logout</button>
+      } @else {
+        <a routerLink="/login" class="btn-login">Login</a>
+        <a routerLink="/register" class="btn-signup">Sign Up</a>
+      }
+    </div>
+  </div>
+</header>
